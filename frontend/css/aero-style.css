@@ -400,9 +400,19 @@ body > * {
 }
 
 .search-input:focus {
-  border-color: var(--aero-primary);
-  box-shadow: 0 0 0 4px rgba(26, 115, 232, 0.2), var(--shadow-lg);
-  transform: translateY(-2px);
+  border-color: rgba(255, 107, 157, 0.8);
+  box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2), var(--shadow-lg), 0 0 30px rgba(255, 107, 157, 0.3);
+  transform: translateY(-2px) scale(1.01);
+  animation: inputPulse 2s ease-in-out infinite;
+}
+
+@keyframes inputPulse {
+  0%, 100% {
+    box-shadow: 0 0 0 4px rgba(255, 107, 157, 0.2), var(--shadow-lg), 0 0 30px rgba(255, 107, 157, 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 107, 157, 0.3), var(--shadow-lg), 0 0 40px rgba(255, 107, 157, 0.4);
+  }
 }
 
 .search-icon {
@@ -427,13 +437,39 @@ body > * {
   border-radius: 20px;
   padding: 25px;
   margin-bottom: 20px;
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(circle, rgba(255, 107, 157, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  pointer-events: none;
+}
+
+.card:hover::before {
+  opacity: 1;
+  animation: rotateGradient 8s linear infinite;
+}
+
+@keyframes rotateGradient {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
 }
 
 .card:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-xl);
+  transform: translateY(-8px) scale(1.02);
+  box-shadow: var(--shadow-xl), 0 0 40px rgba(255, 107, 157, 0.2);
+  border-color: rgba(255, 107, 157, 0.4);
 }
 
 .card-title {
