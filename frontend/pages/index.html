@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FeverSearch - Revolutionary Search, Drive & Video Platform</title>
+    <meta name="description" content="FeverSearch - Your all-in-one platform with custom search engine, cloud storage, and video streaming powered by FeverDream">
+    <link rel="stylesheet" href="/css/aero-style.css">
+    <link rel="icon" href="/FEVER DREAM.png">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glass">
+        <div class="container">
+            <div class="nav-content">
+                <div class="logo" onclick="navigateTo('/')" style="display: flex; align-items: center; gap: 10px;">
+                    <img src="/FEVER DREAM.png" alt="FeverSearch" style="height: 45px; filter: drop-shadow(0 0 15px rgba(255,255,255,0.5)); transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);" class="logo-img">
+                    <span style="background: linear-gradient(135deg, #ff6b9d 0%, #c06c84 50%, #6c5b7b 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 800;">FeverSearch</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="#" class="nav-link active" data-page="search">Search</a></li>
+                    <li><a href="#" class="nav-link" data-page="drive">Drive</a></li>
+                    <li><a href="#" class="nav-link" data-page="videos">Videos</a></li>
+                    <li><a href="#" class="nav-link" data-page="rooms" id="roomsLink" style="display:none;">Rooms</a></li>
+                    <li><a href="#" class="nav-link" data-page="profile" id="profileLink" style="display:none;">Profile</a></li>
+                    <li>
+                        <button class="btn btn-primary" id="authBtn" onclick="showAuthModal()">Sign In</button>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="container">
+        <!-- Search Page -->
+        <div id="searchPage" class="page active">
+            <div class="search-container">
+                <h1 class="search-title">FeverSearch</h1>
+                <p style="color: var(--text-secondary); margin-bottom: 30px; font-size: 18px;">
+                    🔥 Your revolutionary search engine with AI-powered results
+                </p>
+
+                <div class="search-box">
+                    <input
+                        type="text"
+                        class="search-input"
+                        id="mainSearch"
+                        placeholder="Search the web..."
+                        autocomplete="off"
+                    >
+                    <svg class="search-icon" onclick="performSearch()" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </div>
+
+                <div id="searchResults"></div>
+
+                <!-- Trending Searches -->
+                <div class="glass card" style="max-width: 600px; margin: 40px auto;">
+                    <h3 style="margin-bottom: 15px;">🔥 Trending Searches</h3>
+                    <div id="trendingSearches" style="display: flex; flex-wrap: wrap; gap: 10px;">
+                        <span class="btn btn-glass btn-sm" onclick="searchFor('AI technology')">AI technology</span>
+                        <span class="btn btn-glass btn-sm" onclick="searchFor('Web development')">Web development</span>
+                        <span class="btn btn-glass btn-sm" onclick="searchFor('Cloud storage')">Cloud storage</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Drive Page -->
+        <div id="drivePage" class="page" style="display:none;">
+            <div class="glass card">
+                <h2>☁️ Cloud Drive</h2>
+                <p class="card-text">Secure cloud storage with unlimited possibilities</p>
+
+                <div style="margin: 30px 0;">
+                    <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">
+                        📤 Upload File
+                    </button>
+                    <input type="file" id="fileInput" style="display:none;" onchange="uploadFile(this.files[0])">
+
+                    <button class="btn btn-success" onclick="createFolder()">📁 New Folder</button>
+                </div>
+
+                <!-- Storage Usage -->
+                <div class="glass-light" style="padding: 20px; border-radius: 12px; margin-bottom: 30px;">
+                    <h3 style="margin-bottom: 10px;">Storage Usage</h3>
+                    <div style="background: var(--glass-bg-dark); height: 20px; border-radius: 10px; overflow: hidden;">
+                        <div id="storageBar" style="background: var(--gradient-success); height: 100%; width: 0%; transition: width 0.5s ease;"></div>
+                    </div>
+                    <p id="storageText" style="margin-top: 10px; color: var(--text-muted);">0 GB / 5 GB used</p>
+                </div>
+
+                <!-- File Grid -->
+                <div id="fileGrid" class="grid"></div>
+            </div>
+        </div>
+
+        <!-- Videos Page -->
+        <div id="videosPage" class="page" style="display:none;">
+            <div class="glass card">
+                <h2>🎬 Video Platform</h2>
+                <p class="card-text">Upload, share, and stream videos with the world</p>
+
+                <div style="margin: 30px 0;">
+                    <button class="btn btn-primary" onclick="document.getElementById('videoInput').click()">
+                        🎥 Upload Video
+                    </button>
+                    <input type="file" id="videoInput" accept="video/*" style="display:none;" onchange="uploadVideo(this.files[0])">
+                </div>
+
+                <!-- Video Grid -->
+                <div id="videoGrid" class="grid"></div>
+            </div>
+        </div>
+
+        <!-- Rooms Page -->
+        <div id="roomsPage" class="page" style="display:none;">
+            <div class="glass card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                    <div>
+                        <h2>👥 Collaborative Search Rooms</h2>
+                        <p class="card-text">Search together with your team in real-time</p>
+                    </div>
+                    <button class="btn btn-primary" onclick="createSearchRoom()">
+                        ➕ Create Room
+                    </button>
+                </div>
+
+                <div id="roomsContainer" class="grid"></div>
+            </div>
+        </div>
+
+        <!-- Profile Page -->
+        <div id="profilePage" class="page" style="display:none;">
+            <div class="glass card">
+                <h2>👤 Profile</h2>
+                <div id="profileContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content glass">
+            <button class="modal-close" onclick="closeAuthModal()">×</button>
+
+            <h2 id="authTitle" style="margin-bottom: 30px; text-align: center;">Sign In to FeverSearch</h2>
+
+            <div id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="loginEmail" placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="loginPassword" placeholder="Enter password">
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="login()">
+                    Sign In
+                </button>
+
+                <p style="text-align: center; color: var(--text-muted);">
+                    Don't have an account?
+                    <a href="#" style="color: var(--aero-primary);" onclick="showRegisterForm()">Register</a>
+                </p>
+            </div>
+
+            <div id="registerForm" style="display:none;">
+                <div class="form-group">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-input" id="regUsername" placeholder="Choose username">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-input" id="regEmail" placeholder="your@email.com">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="regPassword" placeholder="Create password">
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; margin-bottom: 15px;" onclick="register()">
+                    Create Account
+                </button>
+
+                <p style="text-align: center; color: var(--text-muted);">
+                    Already have an account?
+                    <a href="#" style="color: var(--aero-primary);" onclick="showLoginForm()">Sign In</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" style="position: fixed; bottom: 30px; right: 30px; padding: 20px 30px; border-radius: 16px; backdrop-filter: blur(20px); display: none; z-index: 3000; animation: slideInRight 0.3s ease;" class="glass">
+        <p id="toastMessage"></p>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+    <script src="/js/app.js"></script>
+    <script src="/js/auth.js"></script>
+    <script src="/js/search.js"></script>
+    <script src="/js/drive.js"></script>
+    <script src="/js/video.js"></script>
+    <script src="/js/searchRooms.js"></script>
+</body>
+</html>
